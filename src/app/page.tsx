@@ -24,8 +24,8 @@ export default function HomePage() {
       {/* Main Sections */}
       <main className="flex-1">
         <Hero onOpenResume={() => setIsResumeModalOpen(true)} />
-        <Skills />
         <Projects />
+        <Skills />
         {/* <About onOpenResume={() => setIsResumeModalOpen(true)} /> */}
         <CompetitiveCoding />
         <ExperienceEducation />

@@ -23,8 +23,8 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   const navLinks = [
     // { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
+    { label: "Skills", href: "#skills" },
     { label: "Algorithms", href: "#algorithms" },
     { label: "Education & Certs", href: "#education" },
     { label: "Contact", href: "#contact" },
