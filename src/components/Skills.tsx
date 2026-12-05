@@ -95,7 +95,7 @@ export function Skills() {
             return (
               <div
                 key={category.title}
-                className="group flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:border-blue-500/40 transition-all duration-300"
+                className="group flex flex-col justify-between p-5 sm:p-6 rounded-3xl liquid-glass liquid-glass-hover"
               >
                 <div>
                   {/* Category Header */}

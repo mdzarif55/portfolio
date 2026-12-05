@@ -68,6 +68,8 @@ const config: Config = {
         "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
         float: "float 6s ease-in-out infinite",
         gradient: "gradient 8s ease infinite",
+        "liquid-morph": "liquidMorph 14s ease-in-out infinite",
+        "liquid-drift": "liquidDrift 18s ease-in-out infinite",
       },
       keyframes: {
         float: {
@@ -77,6 +79,22 @@ const config: Config = {
         gradient: {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
+        },
+        liquidMorph: {
+          "0%, 100%": {
+            borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%",
+          },
+          "33%": {
+            borderRadius: "35% 65% 58% 42% / 48% 58% 42% 52%",
+          },
+          "66%": {
+            borderRadius: "52% 48% 36% 64% / 36% 62% 38% 64%",
+          },
+        },
+        liquidDrift: {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "33%": { transform: "translate3d(30px, -24px, 0) scale(1.06)" },
+          "66%": { transform: "translate3d(-24px, 20px, 0) scale(0.96)" },
         },
       },
     },

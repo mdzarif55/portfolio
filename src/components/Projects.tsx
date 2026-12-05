@@ -9,6 +9,9 @@ import {
   X,
   Maximize2,
   CheckCircle,
+  Monitor,
+  Tablet,
+  Smartphone,
 } from "lucide-react";
 import { portfolioData, Project } from "@/data/portfolio-data";
 import { ProjectCard } from "./ProjectCard";
@@ -16,6 +19,9 @@ import { ProjectCard } from "./ProjectCard";
 export function Projects() {
   const { projects } = portfolioData;
   const [activeFilter, setActiveFilter] = useState<string>("All");
+  const [showAll, setShowAll] = useState<boolean>(false);
+  const [previewViewport, setPreviewViewport] = useState<"desktop" | "tablet" | "mobile">("desktop");
+  const [modalLoading, setModalLoading] = useState(true);
   const [previewModal, setPreviewModal] = useState<{
     isOpen: boolean;
     url: string;
@@ -34,7 +40,11 @@ export function Projects() {
     return project.category === activeFilter;
   });
 
+  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, 6);
+
   const handleOpenPreview = (url: string, title: string) => {
+    setModalLoading(true);
+    setPreviewViewport("desktop");
     setPreviewModal({
       isOpen: true,
       url,
@@ -71,7 +81,10 @@ export function Projects() {
             {filterOptions.map((filter) => (
               <button
                 key={filter}
-                onClick={() => setActiveFilter(filter)}
+                onClick={() => {
+                  setActiveFilter(filter);
+                  setShowAll(false);
+                }}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                   activeFilter === filter
                     ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
@@ -86,7 +99,7 @@ export function Projects() {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
+          {visibleProjects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -94,6 +107,24 @@ export function Projects() {
             />
           ))}
         </div>
+
+        {/* Show More / Show Less Toggle */}
+        {filteredProjects.length > 6 && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold liquid-glass liquid-glass-hover text-neutral-900 dark:text-white"
+            >
+              <span>
+                {showAll
+                  ? "Show Less Projects"
+                  : `Show More Projects (+${filteredProjects.length - 6})`}
+              </span>
+              <Sparkles className="w-4 h-4 text-blue-500 dark:text-cyan-400" />
+            </button>
+          </div>
+        )}
 
         {/* Bottom Banner */}
         <div className="mt-16 p-8 rounded-2xl bg-gradient-to-r from-blue-900/20 via-indigo-900/20 to-purple-900/20 border border-blue-500/30 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
@@ -119,17 +150,60 @@ export function Projects() {
 
       {/* Interactive In-App Live Preview Modal */}
       {previewModal.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-5xl h-[88vh] bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="relative w-full max-w-6xl h-[90vh] liquid-glass rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-neutral-200/80 dark:border-white/10 bg-white/70 dark:bg-neutral-950/80 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <span className="w-3 h-3 rounded-full bg-rose-500"></span>
                 <span className="w-3 h-3 rounded-full bg-amber-500"></span>
                 <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span className="font-semibold text-sm text-neutral-900 dark:text-white truncate max-w-xs sm:max-w-md">
-                  {previewModal.title} — Live Preview
+                <span className="font-semibold text-sm text-neutral-900 dark:text-white truncate max-w-[180px] sm:max-w-md">
+                  {previewModal.title} — Live Show
                 </span>
+              </div>
+
+              {/* Viewport Switcher */}
+              <div className="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+                <button
+                  type="button"
+                  onClick={() => setPreviewViewport("desktop")}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    previewViewport === "desktop"
+                      ? "bg-blue-600 text-white"
+                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                  }`}
+                  title="Desktop View"
+                >
+                  <Monitor className="w-3.5 h-3.5" />
+                  <span>Desktop</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewViewport("tablet")}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    previewViewport === "tablet"
+                      ? "bg-blue-600 text-white"
+                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                  }`}
+                  title="Tablet View"
+                >
+                  <Tablet className="w-3.5 h-3.5" />
+                  <span>Tablet</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewViewport("mobile")}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    previewViewport === "mobile"
+                      ? "bg-blue-600 text-white"
+                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                  }`}
+                  title="Mobile View"
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>Mobile</span>
+                </button>
               </div>
 
               <div className="flex items-center gap-2">
@@ -137,14 +211,17 @@ export function Projects() {
                   href={previewModal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors"
                 >
                   <span>Open in Full Tab</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <button
-                  onClick={handleClosePreview}
-                  className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
+                  onClick={() => {
+                    setModalLoading(true);
+                    handleClosePreview();
+                  }}
+                  className="p-1.5 rounded-xl text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -152,10 +229,25 @@ export function Projects() {
             </div>
 
             {/* Embedded Live Iframe */}
-            <div className="flex-1 w-full h-full bg-neutral-100 dark:bg-neutral-950 relative">
+            <div className="flex-1 w-full h-full bg-neutral-100 dark:bg-neutral-950 relative flex items-center justify-center p-0 sm:p-3 overflow-auto">
+              {modalLoading && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-neutral-950/75 backdrop-blur-sm text-white">
+                  <div className="w-8 h-8 rounded-full border-2 border-blue-500/30 border-t-blue-400 animate-spin" />
+                  <p className="text-xs font-mono text-neutral-300">
+                    Connecting to {previewModal.url}...
+                  </p>
+                </div>
+              )}
               <iframe
                 src={previewModal.url}
-                className="w-full h-full border-0"
+                onLoad={() => setModalLoading(false)}
+                className={`h-full border-0 bg-white transition-all duration-300 shadow-2xl ${
+                  previewViewport === "desktop"
+                    ? "w-full rounded-none sm:rounded-xl"
+                    : previewViewport === "tablet"
+                    ? "w-[768px] max-w-full rounded-2xl border border-white/15"
+                    : "w-[390px] max-w-full rounded-3xl border border-white/15"
+                }`}
                 title={previewModal.title}
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               />

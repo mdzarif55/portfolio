@@ -26,7 +26,7 @@ export function CVDocument() {
     },
     {
       category: "Payment & CS",
-      skills: "Stripe, SSLCommerz, API Integration, Data Structures & Algorithms, OOP, Problem Solving (150+ Codeforces)",
+      skills: "Stripe, SSLCommerz, API Integration, Data Structures & Algorithms, OOP, Competitive Programming (Codeforces)",
     },
   ];
 
@@ -132,7 +132,7 @@ export function CVDocument() {
             Career Objective
           </h2>
           <p className="text-neutral-800 text-justify text-[11px] leading-relaxed">
-            Passionate Full-Stack Developer skilled in building clean, responsive web and cross-platform applications. Proficient in Next.js, React.js, Node.js, Express, MongoDB, PostgreSQL, and modern API architectures. Proven problem-solving capabilities developed through competitive programming (150+ Codeforces problems). Seeking a Full-Stack / React Developer role to engineer scalable user experiences and drive robust technical solutions.
+            Passionate Full-Stack Developer skilled in building clean, responsive web and cross-platform applications. Proficient in Next.js, React.js, Node.js, Express, MongoDB, PostgreSQL, and modern API architectures. Proven problem-solving capabilities developed through competitive programming on Codeforces. Seeking a Full-Stack / React Developer role to engineer scalable user experiences and drive robust technical solutions.
           </p>
         </section>
 
@@ -208,7 +208,7 @@ export function CVDocument() {
           </h2>
           <div className="text-[11px] text-neutral-800 space-y-0.5">
             <p>
-              <strong className="text-neutral-950">• Codeforces:</strong> Solved <strong>150+ algorithmic problems</strong> focusing on Dynamic Programming, Data Structures, Graphs, and Logic Building.
+              <strong className="text-neutral-950">• Codeforces:</strong> Active algorithmic problem solver focusing on Dynamic Programming, Data Structures, Graphs, and Logic Building.
             </p>
             <p>
               <strong className="text-neutral-950">• Core Fundamentals:</strong> Proficient in C/C++ programming for memory management, pointers, and computational complexity optimization.

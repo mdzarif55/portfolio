@@ -39,7 +39,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           {/* Left Column: Introduction & CTAs */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-medium shadow-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-pill text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-medium">
               <span className="flex h-2 w-2 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -68,7 +68,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               </strong>{" "}
               and database architectures. Proven problem-solving capabilities with{" "}
               <strong className="text-blue-600 dark:text-blue-400 font-semibold">
-                150+ Codeforces algorithmic problems solved
+                active competitive programming on Codeforces
               </strong>
               . Crafting high-performance digital products from Dhaka, Bangladesh.
             </p>
@@ -77,7 +77,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:via-indigo-500 hover:to-cyan-400 text-white shadow-xl shadow-blue-500/25 border border-white/25 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
               >
                 <span>Explore Featured Projects</span>
                 <ArrowRight className="w-4 h-4" />
@@ -86,15 +86,15 @@ export function Hero({ onOpenResume }: HeroProps) {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base border border-neutral-300 dark:border-neutral-700 bg-white/80 dark:bg-neutral-900/80 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base liquid-glass liquid-glass-hover text-neutral-800 dark:text-neutral-100"
               >
-                <FileText className="w-4 h-4 text-blue-500" />
+                <FileText className="w-4 h-4 text-blue-500 dark:text-cyan-400" />
                 <span>View Resume PDF</span>
               </button>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-medium text-sm sm:text-base text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl font-medium text-sm sm:text-base text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
               >
                 <span>Contact Me</span>
               </a>
@@ -152,11 +152,12 @@ export function Hero({ onOpenResume }: HeroProps) {
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Decorative Glow */}
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 opacity-20 blur-xl"></div>
+              {/* Morphing liquid ambient glow */}
+              <div className="absolute -inset-3 bg-gradient-to-tr from-blue-500/25 via-cyan-400/20 to-violet-500/25 opacity-75 blur-2xl animate-liquid-morph pointer-events-none"></div>
 
-              <div className="relative rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+              <div className="relative rounded-3xl liquid-glass overflow-hidden">
                 {/* Header bar */}
-                <div className="flex items-center justify-between px-4 py-3 bg-neutral-100/80 dark:bg-neutral-950/80 border-b border-neutral-200 dark:border-neutral-800">
+                <div className="flex items-center justify-between px-4 py-3 bg-white/40 dark:bg-white/[0.03] border-b border-white/50 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
                     <span className="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
@@ -245,7 +246,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                           Algorithms
                         </span>
                         <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                          150+ Solved (Codeforces)
+                          Codeforces &amp; DSA
                         </span>
                       </div>
                       <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-700/60">
@@ -339,7 +340,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                         </span>
                       </p>
                       <p>
-                        codeforces_solved: <span className="text-blue-400">150+</span>
+                        competitive_coding: <span className="text-blue-400">&quot;Codeforces &amp; DSA&quot;</span>
                       </p>
                       <p>
                         skills: [

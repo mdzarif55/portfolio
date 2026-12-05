@@ -54,7 +54,7 @@ export function About({ onOpenResume }: AboutProps) {
     },
     {
       title: "Competitive Problem Solving",
-      desc: "150+ algorithmic challenges solved on Codeforces. Strong foundations in Dynamic Programming and C fundamentals.",
+      desc: "Active algorithmic problem solver on Codeforces with strong foundations in Dynamic Programming and C fundamentals.",
       icon: TerminalSquare,
       color: "text-purple-500 bg-purple-500/10 border-purple-500/20",
     },

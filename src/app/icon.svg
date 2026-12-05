@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <!-- Deep obsidian-indigo base -->
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1020" />
+      <stop offset="55%" stop-color="#111c3a" />
+      <stop offset="100%" stop-color="#090d1a" />
+    </linearGradient>
+
+    <!-- Liquid cyan-blue-violet orb glow -->
+    <radialGradient id="orb1" cx="28%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orb2" cx="80%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.6" />
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Specular glass rim -->
+    <linearGradient id="rim" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="35%" stop-color="#93c5fd" stop-opacity="0.22" />
+      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35" />
+    </linearGradient>
+
+    <!-- Liquid sheen overlay -->
+    <linearGradient id="sheen" x1="16" y1="10" x2="88" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26" />
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Monogram metallic-liquid gradient -->
+    <linearGradient id="mzGrad" x1="22" y1="36" x2="106" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="52%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#7dd3fc" />
+    </linearGradient>
+
+    <clipPath id="squircle">
+      <rect x="4" y="4" width="120" height="120" rx="30" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)" />
+    <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#orb1)" />
+    <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#orb2)" />
+    <!-- Top liquid glass reflection -->
+    <path d="M4 34C4 17.4315 17.4315 4 34 4H94C110.569 4 124 17.4315 124 34V42C94 58 38 42 4 58V34Z" fill="url(#sheen)" />
+  </g>
+
+  <!-- Outer refractive glass border -->
+  <rect x="5.25" y="5.25" width="117.5" height="117.5" rx="28.75" stroke="url(#rim)" stroke-width="2.5" />
+
+  <!-- Crisp geometric MZ monogram -->
+  <path
+    d="M25 89V39H36.5L49 63.5L61.5 39H73V89H62.5V57.5L52.2 77.5H45.8L35.5 57.5V89H25Z"
+    fill="url(#mzGrad)"
+  />
+  <path
+    d="M78.5 39H105V48.5L88.5 79.5H105.5V89H77V79.5L93.5 48.5H78.5V39Z"
+    fill="url(#mzGrad)"
+  />
+  <!-- Subtle emerald status dot accent -->
+  <circle cx="101" cy="27" r="5" fill="#34d399" />
+  <circle cx="101" cy="27" r="5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" />
+</svg>

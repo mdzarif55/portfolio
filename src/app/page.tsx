@@ -11,6 +11,7 @@ import { ExperienceEducation } from "@/components/ExperienceEducation";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { ResumeModal } from "@/components/ResumeModal";
+import { LiquidBackground } from "@/components/LiquidBackground";
 import { portfolioData } from "@/data/portfolio-data";
 
 export default function HomePage() {
@@ -18,6 +19,7 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
+      <LiquidBackground />
       {/* Navigation */}
       <Navbar onOpenResume={() => setIsResumeModalOpen(true)} />
 

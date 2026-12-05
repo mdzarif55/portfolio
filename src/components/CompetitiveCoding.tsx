@@ -55,7 +55,7 @@ export function CompetitiveCoding() {
             Competitive Programming &amp; Algorithmic Mastery
           </h2>
           <p className="text-neutral-600 dark:text-neutral-400 text-base sm:text-lg">
-            Honing problem-solving agility through 150+ solved challenges on Codeforces and core C systems fundamentals.
+            Honing problem-solving agility through algorithmic challenges on Codeforces and core C systems fundamentals.
           </p>
         </div>
 
@@ -87,11 +87,11 @@ export function CompetitiveCoding() {
 
               {/* Big Stat */}
               <div className="py-4 border-y border-neutral-800">
-                <div className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-300 to-blue-400">
-                  150+
+                <div className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-300 to-blue-400">
+                  Algorithmic Thinker
                 </div>
                 <div className="text-sm font-semibold text-neutral-200 mt-1">
-                  Algorithmic Problems Solved
+                  Codeforces Problem Solving &amp; DSA
                 </div>
                 <p className="text-xs text-neutral-400 mt-1">
                   Focusing on Dynamic Programming, graph traversals, and logic construction.
@@ -124,7 +124,7 @@ export function CompetitiveCoding() {
             {topics.map((t, i) => (
               <div
                 key={t.title}
-                className="p-5 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 shadow-sm hover:border-purple-500/40 hover:shadow-md transition-all"
+                className="p-5 rounded-3xl liquid-glass liquid-glass-hover"
               >
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-7 h-7 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-xs">

@@ -89,7 +89,7 @@ export function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left Column: Direct Details */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
+            <div className="p-6 sm:p-8 rounded-3xl liquid-glass space-y-6">
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
                 Contact Information
               </h3>
@@ -220,7 +220,7 @@ export function Contact() {
 
           {/* Right Column: Interactive Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-6">
+            <div className="p-6 sm:p-8 rounded-3xl liquid-glass space-y-6">
               <h3 className="text-xl font-bold text-neutral-900 dark:text-white">
                 Send a Direct Inquiry
               </h3>

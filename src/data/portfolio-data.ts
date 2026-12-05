@@ -89,7 +89,7 @@ export const portfolioData: PortfolioData = {
     shortName: "Muhtasim Zarif",
     title: "Passionate MERN Stack & Cross-Platform Developer",
     roleTagline: "Building scalable web & cross-platform applications with high precision, modern UX, and robust architectures.",
-    bio: "Passionate MERN Stack & Cross-Platform Developer skilled in building clean, responsive web and mobile applications. Proficient in React.js, React Native, Node.js, and database management, with strong problem-solving capabilities developed through competitive programming (150+ Codeforces problems). Seeking a React Developer (Cross-Platform) role to build scalable user experiences and drive technical solutions.",
+    bio: "Passionate MERN Stack & Cross-Platform Developer skilled in building clean, responsive web and mobile applications. Proficient in React.js, React Native, Node.js, and database management, with strong problem-solving capabilities developed through competitive programming on Codeforces. Seeking a React Developer (Cross-Platform) role to build scalable user experiences and drive technical solutions.",
     email: "muhtasimzarif055@gmail.com",
     phone: "+880 1797-146055",
     location: "Dhaka, Bangladesh",
@@ -102,8 +102,8 @@ export const portfolioData: PortfolioData = {
   },
   stats: [
     {
-      label: "Problems Solved",
-      value: "150+",
+      label: "Competitive Coding",
+      value: "Codeforces",
       description: "Codeforces algorithmic & data structure challenges",
     },
     {
@@ -485,9 +485,9 @@ export const portfolioData: PortfolioData = {
   ],
   competitiveProgramming: {
     platform: "Codeforces & C Fundamentals",
-    stats: "150+ Problems Solved",
+    stats: "Codeforces Active Solver",
     description:
-      "Active competitive programmer with 150+ algorithmic problems solved on Codeforces. Solid algorithmic foundation specializing in Dynamic Programming (DP), Data Structures (Trees, Graphs, Queues, Hash Tables), and Logic Building. Highly proficient in C programming for efficient algorithm design, memory management, and computational complexity optimization.",
+      "Active competitive programmer on Codeforces. Solid algorithmic foundation specializing in Dynamic Programming (DP), Data Structures (Trees, Graphs, Queues, Hash Tables), and Logic Building. Highly proficient in C programming for efficient algorithm design, memory management, and computational complexity optimization.",
     topics: [
       "Dynamic Programming (DP)",
       "Data Structures & Algorithms",

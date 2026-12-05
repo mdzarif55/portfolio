@@ -52,7 +52,7 @@ export function ExperienceEducation() {
             {education.map((item, idx) => (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-3.5 hover:border-blue-500/40 transition-colors"
+                className="p-5 sm:p-6 rounded-3xl liquid-glass liquid-glass-hover space-y-3.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -111,7 +111,7 @@ export function ExperienceEducation() {
                 return (
                   <div
                     key={cert.title}
-                    className="p-5 rounded-2xl bg-white dark:bg-neutral-900/80 border border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between"
+                    className="p-5 rounded-3xl liquid-glass liquid-glass-hover flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
