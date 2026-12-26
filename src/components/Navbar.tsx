@@ -3,7 +3,21 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
-import { FileText, Menu, X, ArrowUpRight, Code, Sparkles } from "lucide-react";
+import {
+  FileText,
+  Menu,
+  X,
+  ArrowUpRight,
+  FolderGit2,
+  Cpu,
+  BrainCircuit,
+  GraduationCap,
+  Mail,
+  Github,
+  Linkedin,
+} from "lucide-react";
+import { portfolioData } from "@/data/portfolio-data";
+import { FacebookIcon } from "@/components/SocialIcons";
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -23,12 +37,13 @@ export function Navbar({ onOpenResume }: NavbarProps) {
 
   const navLinks = [
     // { label: "About", href: "#about" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
-    { label: "Algorithms", href: "#algorithms" },
-    { label: "Education & Certs", href: "#education" },
-    { label: "Contact", href: "#contact" },
+    { label: "Projects", href: "#projects", icon: FolderGit2, color: "text-blue-500" },
+    { label: "Skills", href: "#skills", icon: Cpu, color: "text-cyan-500" },
+    { label: "Algorithms", href: "#algorithms", icon: BrainCircuit, color: "text-purple-500" },
+    { label: "Education & Certs", href: "#education", icon: GraduationCap, color: "text-emerald-500" },
+    { label: "Contact", href: "#contact", icon: Mail, color: "text-rose-500" },
   ];
+  const { personal } = portfolioData;
 
   return (
     <header
@@ -99,41 +114,105 @@ export function Navbar({ onOpenResume }: NavbarProps) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 md:hidden rounded-lg text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none"
+              className="w-10 h-10 md:hidden rounded-full liquid-pill flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:border-blue-500/40 active:scale-95 transition-all focus:outline-none"
               aria-label="Toggle mobile navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Nav Sheet */}
+      {/* Mobile Floating Liquid Glass Sheet */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#07090e]/95 backdrop-blur-lg px-4 pt-3 pb-6 space-y-2 animate-in slide-in-from-top-2 duration-200">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-            >
-              {link.label}
-            </a>
-          ))}
-          <div className="pt-2 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenResume();
-              }}
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700"
-            >
-              <FileText className="w-4 h-4" />
-              <span>View & Download Resume PDF</span>
-            </button>
+        <>
+          {/* Tap-outside backdrop */}
+          <div
+            className="fixed inset-0 top-16 bg-slate-950/35 backdrop-blur-[2px] md:hidden -z-10"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+
+          <div className="md:hidden mt-2.5 mx-1 rounded-3xl liquid-glass p-4 shadow-2xl space-y-3 animate-in slide-in-from-top-2 duration-200">
+            {/* Sheet Header */}
+            <div className="flex items-center justify-between px-2 pb-2 border-b border-neutral-200/70 dark:border-white/10">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Navigation
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Available
+              </span>
+            </div>
+
+            {/* Nav Links with Icons */}
+            <div className="space-y-1.5">
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/60 dark:bg-white/[0.04] hover:bg-white dark:hover:bg-white/[0.09] border border-neutral-200/70 dark:border-white/10 text-sm font-semibold text-neutral-800 dark:text-neutral-100 transition-all active:scale-[0.99]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-xl bg-neutral-100 dark:bg-white/5 border border-neutral-200/70 dark:border-white/10 flex items-center justify-center">
+                        <Icon className={`w-4 h-4 ${link.color}`} />
+                      </span>
+                      <span>{link.label}</span>
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-neutral-400" />
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Resume CTA + Social Pills */}
+            <div className="pt-2 border-t border-neutral-200/70 dark:border-white/10 space-y-2.5">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenResume();
+                }}
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl text-sm font-semibold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-lg shadow-blue-500/25 border border-white/20 active:scale-[0.99] transition-all"
+              >
+                <FileText className="w-4 h-4" />
+                <span>View &amp; Download Resume PDF</span>
+              </button>
+
+              <div className="grid grid-cols-3 gap-2">
+                <a
+                  href={personal.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium bg-white/60 dark:bg-white/[0.04] border border-neutral-200/70 dark:border-white/10 text-neutral-700 dark:text-neutral-200"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={personal.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium bg-white/60 dark:bg-white/[0.04] border border-neutral-200/70 dark:border-white/10 text-neutral-700 dark:text-neutral-200"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-blue-500" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={personal.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium bg-white/60 dark:bg-white/[0.04] border border-neutral-200/70 dark:border-white/10 text-neutral-700 dark:text-neutral-200"
+                >
+                  <FacebookIcon className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );
